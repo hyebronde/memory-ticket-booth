@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0B0C">
+<meta name="color-scheme" content="dark">
+<style>html{background:#0B0B0C}html.boot body>*{opacity:0}body>*{transition:opacity .22s ease}</style>
+<script>document.documentElement.classList.add('boot');setTimeout(function(){document.documentElement.classList.remove('boot')},2500)</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -3727,6 +3730,16 @@ function importBackup(file){
 
 /* ================= boot ================= */
 try { if (localStorage.getItem('mtb-reduce')) document.documentElement.classList.add('reduce'); } catch(x){}
+function bootReveal(){
+  var V = document.getElementById('view'), t0 = Date.now(), done = false;
+  function show(){ if (done) return; done = true; requestAnimationFrame(function(){ document.documentElement.classList.remove('boot'); }); }
+  (function wait(){
+    if (!V.children.length && Date.now()-t0 < 1500) return setTimeout(wait, 16);
+    var imgs = [].slice.call(V.querySelectorAll('img')).slice(0,4).map(function(i){ return i.decode ? i.decode().catch(function(){}) : null; });
+    var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : null;
+    Promise.all(imgs.concat([fonts])).then(show, show); setTimeout(show, 700);
+  })();
+}
 DB.open().then(function(){
   return Promise.all([DB.all('tickets'), DB.get('meta','nextNo'), DB.get('meta','recentVenues'), DB.get('meta','recentCompanions'), DB.get('meta','favVenues'), DB.get('meta','seenStamps'), DB.all('watch'), DB.get('meta','profile'), DB.get('meta','seenRank'), DB.get('meta','challenges'), DB.get('meta','room')]);
 }).then(function(r){
@@ -3742,7 +3755,7 @@ DB.open().then(function(){
   if (r[10]) { S.room = Object.assign(S.room, r[10]); if (!S.room.items) S.room.items = {}; }
   S.meta.seenRank = (r[8]===undefined || r[8]===null) ? rankOf(S.tickets.length) : r[8]; if (r[8]===undefined || r[8]===null) DB.put('meta', S.meta.seenRank, 'seenRank');
   if (!S.meta.seenStamps) { S.meta.seenStamps = earnedStampIds(); DB.put('meta', S.meta.seenStamps, 'seenStamps'); }
-  renumberTickets().then(function(){ reindex(); render(); if (!maybeOnboarding()) setTimeout(maybeWhatsNew, 900); });
+  renumberTickets().then(function(){ reindex(); render(); bootReveal(); if (!maybeOnboarding()) setTimeout(maybeWhatsNew, 900); });
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch(x){}
 });
 if ('serviceWorker' in navigator && location.protocol==='https:' && window.self===window.top) {
@@ -4587,12 +4600,13 @@ function viewMe(){
 }
 document.addEventListener('click', function(e){ var b = e.target.closest('[data-x^="rm"]'); if (b) rmAct(b.getAttribute('data-x'), b); });
 
-var APP_VER = '0.14.0';
+var APP_VER = '0.14.1';
 var WHATS_NEW = [['IPHONE DUO','กางจอเต็ม: ตู้อยู่จอซ้าย ฟังก์ชันอยู่จอขวา พับครึ่งแบบโน้ตบุ๊ก: ตู้อยู่จอบน ปุ่มทั้งหมดอยู่จอล่าง ผนังเขียวเต็มขอบจอทุกเครื่อง','#E0262F'],['MUSIC + SOUND','เพลง lo-fi เปิดปิดได้ที่ปุ่มโน้ตเพลงหน้าแรก และเสียงปุ่มตู้ คันโยก วงล้อ','#FFB547'],['MOVIE ROULETTE','ตู้สุ่มหนังชื่อใหม่ ย้ายมาอยู่แถบเมนูล่าง ดึงคันโยก 3 วงล้อ: แนว · ประเภท · หนังที่ได้','#C9CCD1'],['NEW TICKET BOOTH','ตู้กดตั๋วโฉมใหม่ ตู้โลหะเงินทั้งหน้าแรก หน้าพิมพ์ตั๋ว ตู้ตั๋ว ชั้นวาง และรูปแชร์','#C9CCD1'],['MY ROOM','หน้า ME มีห้องใต้หลังคา เลือกสีห้อง สีแสง และใส่โปสเตอร์ในกรอบได้','#FFB547'],['ROOM ITEMS','ดูครบ 2 เรื่องได้ของชิ้นแรก จากนั้นทุก 2-3 เรื่องได้ของแต่งห้องเพิ่ม','#E0262F'],['NEW CINEMA ID','บัตรใหม่ มีฉายาตามแนวหนังที่ดูมากที่สุด แชร์ห้อง + บัตรลงสตอรี่ได้','#C3A6F5'],['COMPACT VENDING','ตู้ตั๋วใบเล็กลง เห็นตั๋วได้มากขึ้นในจอเดียว','#FFB547'],['MISSED IT','Watchlist ติ๊กได้ว่าหนังออกโรงแล้ว พลาดดู','#E0262F'],['NEW GENRES','เพิ่มแนวหนัง THRILLER และ FANTASY (สีรุ้ง)','#C3A6F5'],['MOVING SHELF','ชั้นวางเลื่อนเอง ปัดแล้วหันปกหนัง และแชร์คอลเลกชันปีนี้ได้','#C5D46E']];
 var IG_URL = 'https://www.instagram.com/tuva.club/';
 function maybeWhatsNew(){
   var seen = null; try { seen = localStorage.getItem('mtb-seen-ver'); } catch(x){}
-  if (seen === APP_VER) return;
+  var mm = function(v){ return String(v||'').split('.').slice(0,2).join('.'); };
+  if (seen === APP_VER || (seen && mm(seen) === mm(APP_VER))) { try { localStorage.setItem('mtb-seen-ver', APP_VER); } catch(x){} return; }
   try { localStorage.setItem('mtb-seen-ver', APP_VER); } catch(x){}
   if (!S.tickets.length || document.querySelector('.sheet, .cele')) return;
   showWhatsNew();
