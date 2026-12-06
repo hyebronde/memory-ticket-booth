@@ -190,6 +190,15 @@ textarea.inp{height:auto;min-height:96px;padding:12px 14px;resize:vertical;font-
 .sjCnt{font:700 11px Doto,monospace;color:#8A847C}
 .sjTa{min-height:150px;resize:vertical;line-height:1.6;padding-top:12px}
 .sjDel{margin-top:10px;color:#E0262F!important;border-color:rgba(224,38,47,.6)!important}
+.sjPickBg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sjPick{width:100%;max-width:480px;background:#161617;border-top:1px solid #2A2A2C;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + var(--safe-b));display:flex;flex-direction:column;align-items:center;gap:4px}
+.sjGrab{width:40px;height:4px;border-radius:2px;background:#3A3A3D;margin-bottom:10px}
+.sjPick>b{font:700 16px Unbounded,sans-serif}.sjPick>span{font-size:13px;color:#8A847C}
+.sjPickRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:14px}
+.sjPickRow button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0;border-radius:18px;border:1px solid #2E2E31;background:#0B0B0C;color:#F3EEE6;font:500 14px Anuphan,sans-serif;cursor:pointer}
+.sjMini{width:64px;height:104px;border-radius:8px;display:block;-webkit-mask:radial-gradient(circle 6px at 0 70%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 70%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 6px at 0 70%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 70%,#0000 98%,#000) right/51% 100% no-repeat}
+.sjMini.d{background:linear-gradient(#18171A 0 12%,#2B3C3F 12% 40%,#18171A 40%)}.sjMini.c{background:linear-gradient(#EFE6D6 0 12%,#2B3C3F 12% 40%,#EFE6D6 40%)}
+.sjPickX{width:100%;height:48px;margin-top:10px;border:0;border-radius:24px;background:#1F1F21;color:#C9C2B8;font:500 14px Anuphan,sans-serif;cursor:pointer}
 html.fold-book .stage>.sjStage{height:calc(100dvh - 120px);width:100%;margin:0}
 html.fold-lap .stage>.sjStage{height:100%;width:100%;margin:0}
 @media (prefers-reduced-motion:no-preference){html:not(.reduce) .bulbs i{animation:chase 1.4s linear infinite;animation-delay:calc(var(--b)*-0.1s)}html:not(.reduce) .bulbs.fast i{animation-duration:.5s}}
@@ -1919,41 +1928,91 @@ function sjAct(a, el){
   else if (a==='sjRepal' && d) { d.seed = (d.seed||1)+1; sjRepal(); }
   else if (a==='sjDelete' && d) { if (!d._del) { d._del = 1; el.textContent = 'แตะอีกครั้งเพื่อลบซีนนี้'; return; } S.scenes = S.scenes.filter(function(s){ return s.id!==d.id; }); S.sdraft = null; S.sjDrum = {p:0}; saveScenes().then(function(){ toast('ลบซีนแล้ว'); location.hash = '#scenes'; }); }
   else if (a==='sjCancel') { S.sdraft = null; }
-  else if (a==='sjShare') shareStory('scene', el.getAttribute('data-v'));
+  else if (a==='sjShare') sjPick(el.getAttribute('data-v'));
 }
 document.addEventListener('click', function(e){ var b = e.target.closest('[data-act^="sj"]'); if (b) { if (b.tagName==='BUTTON') e.preventDefault(); sjAct(b.getAttribute('data-act'), b); } });
-function storyScene(id){
-  var s = sceneById(id); if (!s) return Promise.reject(new Error('none'));
-  var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
-  return Promise.all([(document.fonts && document.fonts.ready) || null].concat((s.imgs||[]).map(function(b){ return loadImg(S.urls[b]); }))).then(function(r){
-    var imgs = r.slice(1).filter(Boolean), M = 64, th = function(t){ return /[฀-๿]/.test(t||''); };
-    x.fillStyle = '#0B0B0C'; x.fillRect(0,0,W,H);
-    drawLogo(x, M, 96, 26, 'left');
-    x.fillStyle = '#8A847C'; x.font = '900 22px Doto, monospace'; setLS(x, 6); x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText('SCENE JOURNAL', W-M, 98); setLS(x, 0);
-    x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#F3EEE6';
-    var fs = 64; x.font = '700 '+fs+'px '+(th(s.film)?'Anuphan':'Unbounded')+', Anuphan, sans-serif'; while (x.measureText(s.film||'').width > W-2*M && fs > 30) { fs -= 2; x.font = '700 '+fs+'px '+(th(s.film)?'Anuphan':'Unbounded')+', Anuphan, sans-serif'; }
-    x.fillText(s.film||'', M, 222);
-    var sub = (s.title ? s.title+' · ' : '')+fmtDateEn(s.date);
-    x.fillStyle = '#8A847C'; if (th(sub)) { x.font = '400 26px Anuphan, sans-serif'; } else { x.font = '900 22px Doto, monospace'; setLS(x, 4); }
-    x.fillText(sub, M, 268); setLS(x, 0);
-    var gx = M, gy = 300, gw = W-2*M, gh = 535, g = 8, n = imgs.length, cells = [];
-    if (n===1) cells = [[gx,gy,gw,gh]];
-    else if (n===2) cells = [[gx,gy,gw,(gh-g)/2],[gx,gy+(gh+g)/2,gw,(gh-g)/2]];
-    else if (n===3) cells = [[gx,gy,gw,(gh-g)/2],[gx,gy+(gh+g)/2,(gw-g)/2,(gh-g)/2],[gx+(gw+g)/2,gy+(gh+g)/2,(gw-g)/2,(gh-g)/2]];
-    else cells = [[gx,gy,(gw-g)/2,(gh-g)/2],[gx+(gw+g)/2,gy,(gw-g)/2,(gh-g)/2],[gx,gy+(gh+g)/2,(gw-g)/2,(gh-g)/2],[gx+(gw+g)/2,gy+(gh+g)/2,(gw-g)/2,(gh-g)/2]];
-    imgs.slice(0,4).forEach(function(im,i){ var q = cells[i]; drawCover(x, im, q[0], q[1], q[2], q[3]); });
-    var P = (s.pal||[]).slice(0,7), sw = P.length ? (gw-(P.length-1)*10)/P.length : 0, sy = gy+gh+34;
-    P.forEach(function(p,i){ var px = M+i*(sw+10); x.fillStyle = p[0]; x.fillRect(px, sy, sw, 110);
-      x.fillStyle = '#E5DED4'; x.font = '700 19px Doto, monospace'; x.textAlign = 'center'; x.fillText(p[0], px+sw/2, sy+142);
-      x.fillStyle = '#8A847C'; x.font = '500 14px Jost, Anuphan, sans-serif'; setLS(x, 2);
-      var words = String(p[1]||'').toUpperCase().split(' '), l1 = words[0]||'', l2 = words.slice(1).join(' ');
-      x.fillText(l1, px+sw/2, sy+166); if (l2) x.fillText(l2, px+sw/2, sy+184); setLS(x, 0); });
-    x.textAlign = 'center';
-    if (s.note) { var q = s.note.replace(/\s+/g,' ').trim(); if (q.length > 46) q = q.slice(0,46)+'…'; x.fillStyle = '#C9C2B8'; x.font = '300 30px Anuphan, sans-serif'; x.fillText('“'+q+'”', W/2, 1180); }
-    x.strokeStyle = '#6B4A2F'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(M, 1272); x.lineTo(W/2-190, 1272); x.moveTo(W/2+190, 1272); x.lineTo(W-M, 1272); x.stroke();
-    x.fillStyle = '#D4A24A'; x.font = '400 24px Jost, Anuphan, sans-serif'; setLS(x, 12); x.textBaseline = 'middle'; x.fillText('COLOR PALETTE', W/2+6, 1272); setLS(x, 0);
+function sjWrap(x, text, maxW, maxLines){
+  var out = [], cur = '', words = /\s/.test(text) ? text.split(/(\s+)/) : text.split('');
+  words.forEach(function(w){ var t = cur + w; if (x.measureText(t).width > maxW && cur) { out.push(cur.trim()); cur = w.trim(); } else cur = t; });
+  if (cur.trim()) out.push(cur.trim());
+  if (out.length > maxLines) { out = out.slice(0, maxLines); var l = out[maxLines-1]; while (l && x.measureText(l+'…').width > maxW) l = l.slice(0,-1); out[maxLines-1] = l+'…'; }
+  return out;
+}
+function sjFit(x, text, maxW){ text = String(text||''); if (x.measureText(text).width <= maxW) return text; while (text && x.measureText(text+'…').width > maxW) text = text.slice(0,-1); return text+'…'; }
+function storyScene(arg){
+  var parts = String(arg).split('|'), s = sceneById(parts[0]), cream = parts[1]==='cream';
+  if (!s) return Promise.reject(new Error('none'));
+  var t = S.tickets.filter(function(x){ return x.id===s.ticketId; })[0] || {};
+  var W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+  var BG = cream ? '#EFE6D6' : '#18171A', INK = cream ? '#211C18' : '#F3EEE6', MUT = cream ? '#7E7266' : '#8A847C', LINE = cream ? 'rgba(33,28,24,.28)' : 'rgba(243,238,230,.22)';
+  var th = function(v){ return /[฀-๿]/.test(v||''); };
+  var D = cardData(), n = S.tickets.length, ri = rankOf(n), P = S.profile;
+  var same = (S.scenes||[]).filter(function(z){ return z.film===s.film; }).sort(function(a,b){ return (a.createdAt||0)-(b.createdAt||0); }), si = same.indexOf(s)+1;
+  return Promise.all([(document.fonts && document.fonts.ready) || null, loadImg(blobURL(P.photoId))].concat((s.imgs||[]).map(function(b){ return loadImg(S.urls[b]); }))).then(function(r){
+    var photo = r[1], imgs = r.slice(2).filter(Boolean);
+    var g = x.createRadialGradient(W/2, 0, 0, W/2, 0, 700); g.addColorStop(0,'#2A1A1C'); g.addColorStop(1,'#070707');
+    x.fillStyle = '#070707'; x.fillRect(0,0,W,H); x.fillStyle = g; x.fillRect(0,0,W,700);
+    drawLogo(x, 70, 108, 28.5, 'left');
+    x.textBaseline = 'alphabetic';
+    var mono = function(sz, col, ls){ x.font = '900 '+sz+'px Doto, monospace'; x.fillStyle = col; setLS(x, ls||0); };
+    mono(22, '#8A847C', 6.6); x.textAlign = 'right'; x.fillText('SCENE JOURNAL', 1010, 116); setLS(x,0);
+    var L = 70, R = 1010, T = 230, B = 1680, TY = 1190, PL = 126, PR = 954, CW = PR-PL;
+    x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 80; x.shadowOffsetY = 40; x.fillStyle = BG; rr(x, L, T, R-L, B-T, 34); x.fill(); x.restore();
+    x.fillStyle = '#070707'; [L, R].forEach(function(cx){ x.beginPath(); x.arc(cx, TY, 34, 0, Math.PI*2); x.fill(); });
+    x.textAlign = 'left'; mono(22, MUT, 5.3); x.fillText('★ ADMIT ONE ★', PL, 312); x.textAlign = 'right'; x.fillText('NO.'+pad(s.no||t.no||0,4), PR, 312); setLS(x,0);
+    x.textAlign = 'left'; x.fillStyle = INK; var fs = 70, ff = th(s.film) ? 'Anuphan' : 'Unbounded';
+    x.font = '700 '+fs+'px '+ff+', Anuphan, sans-serif'; while (x.measureText(s.film||'').width > CW && fs > 36) { fs -= 2; x.font = '700 '+fs+'px '+ff+', Anuphan, sans-serif'; }
+    x.fillText(s.film||'', PL, 402);
+    var scn = 'SCENE · '+(s.title||'UNTITLED');
+    if (th(scn)) { x.font = '500 24px Anuphan, sans-serif'; x.fillStyle = MUT; } else mono(22, MUT, 4);
+    x.fillText(sjFit(x, scn, CW-260), PL, 452); mono(22, MUT, 4); x.textAlign = 'right'; x.fillText(fmtDateEn(s.date||t.date), PR, 452); setLS(x,0); x.textAlign = 'left';
+    var gy = 490, gh = Math.round(CW*9/16), gp = 8, cells;
+    var n2 = imgs.length, hw = (CW-gp)/2, hh = (gh-gp)/2;
+    if (n2===1) cells = [[PL,gy,CW,gh]];
+    else if (n2===2) cells = [[PL,gy,CW,hh],[PL,gy+hh+gp,CW,hh]];
+    else if (n2===3) cells = [[PL,gy,CW,hh],[PL,gy+hh+gp,hw,hh],[PL+hw+gp,gy+hh+gp,hw,hh]];
+    else cells = [[PL,gy,hw,hh],[PL+hw+gp,gy,hw,hh],[PL,gy+hh+gp,hw,hh],[PL+hw+gp,gy+hh+gp,hw,hh]];
+    if (n2) { x.save(); rr(x, PL, gy, CW, gh, 18); x.clip(); x.fillStyle = BG; x.fillRect(PL, gy, CW, gh); imgs.slice(0,4).forEach(function(im,i){ var q = cells[i]; drawCover(x, im, q[0], q[1], q[2], q[3]); }); x.restore(); }
+    var pal = (s.pal||[]).slice(0,7), py = gy+gh+10;
+    if (pal.length) { var pw = (CW-(pal.length-1)*4)/pal.length; x.save(); rr(x, PL, py, CW, 46, 8); x.clip(); pal.forEach(function(p,i){ x.fillStyle = p[0]; x.fillRect(PL+i*(pw+4), py, pw, 46); }); x.restore();
+      mono(13, MUT, 0); x.font = '700 13px Doto, monospace'; x.textAlign = 'center'; pal.forEach(function(p,i){ x.fillText(p[0], PL+i*(pw+4)+pw/2, py+72); }); x.textAlign = 'left'; }
+    if (s.note) { x.font = '300 34px Anuphan, sans-serif'; x.fillStyle = INK; x.textAlign = 'center'; var q = s.note.replace(/\s+/g,' ').trim(); var ls = sjWrap(x, '“'+q+'”', CW, 2); if (ls.length===2 && !/”$/.test(ls[1])) ls[1] = ls[1].replace(/…?$/,'…”'); ls.forEach(function(l,i){ x.fillText(l, W/2, (ls.length>1 ? py+126 : py+150)+i*50); }); x.textAlign = 'left'; }
+    x.strokeStyle = LINE; x.lineWidth = 3; x.setLineDash([9,7]); x.beginPath(); x.moveTo(L+44, TY); x.lineTo(R-44, TY); x.stroke(); x.setLineDash([]);
+    var who = Array.isArray(t.companions) ? t.companions.join(', ') : (t.companions || (Array.isArray(t.people) ? t.people.join(', ') : t.people) || '');
+    var F = [['CINEMA', t.venue, 'w'], ['TIME', t.time, 'n'], ['SEAT', t.seat, 'n'], ['FORMAT', t.format, 'w'], ['HALL', t.hall, 'n'], ['WITH', who, 'w']].filter(function(f){ return f[1] && String(f[1]).trim(); });
+    var colX = [PL, PL+370, PL+609], colW = [350, 219, 219];
+    F.slice(0,6).forEach(function(f,i){ var cx = colX[i%3], cw = colW[i%3], y0 = 1262 + Math.floor(i/3)*94;
+      mono(15, MUT, 3); x.fillText(f[0], cx, y0); setLS(x,0);
+      var v = String(f[1]).trim(); x.fillStyle = INK; x.font = (f[2]==='n' && !th(v) ? '700 34px Unbounded' : '600 30px Anuphan')+', Anuphan, sans-serif'; x.fillText(sjFit(x, v, cw-10), cx, y0+43); });
+    var dy = F.length > 3 ? 1440 : F.length ? 1346 : 1240;
+    x.strokeStyle = LINE; x.lineWidth = 1.5; x.beginPath(); x.moveTo(PL, dy); x.lineTo(PR, dy); x.stroke();
+    var ay = dy+62, ar = 32;
+    x.save(); x.beginPath(); x.arc(PL+ar, ay, ar, 0, Math.PI*2); x.clip();
+    if (photo) drawCover(x, photo, PL, ay-ar, ar*2, ar*2); else { var ag = x.createLinearGradient(PL, ay-ar, PL+ar*2, ay+ar); ag.addColorStop(0,'#F7A7C0'); ag.addColorStop(1,'#B79CF5'); x.fillStyle = ag; x.fillRect(PL, ay-ar, ar*2, ar*2); }
+    x.restore();
+    var films = String(statsFor(S.tickets).films), rankName = ri>=0 ? RANKS[ri].en : 'NEWCOMER';
+    x.textAlign = 'right'; mono(14, MUT, 3); x.fillText('FILMS', PR, ay-22); setLS(x,0); x.fillStyle = INK; x.font = '700 34px Unbounded, sans-serif'; x.fillText(films, PR, ay+20);
+    var fw = Math.max(x.measureText(films).width, 60), vx = PR - fw - 18;
+    x.strokeStyle = LINE; x.beginPath(); x.moveTo(vx, ay-40); x.lineTo(vx, ay+26); x.stroke();
+    mono(14, MUT, 3); x.fillText('RANK '+pad(Math.max(ri+1,0),2), vx-18, ay-22); setLS(x,0);
+    x.fillStyle = INK; x.font = '700 24px Unbounded, sans-serif'; x.fillText(rankName, vx-18, ay+18); var rw = Math.max(x.measureText(rankName).width, 120);
+    x.textAlign = 'left'; var nx = PL+ar*2+18, nmax = vx-18-rw-24-nx;
+    mono(14, MUT, 3); x.fillText(sjFit(x, 'CINEMA ID · MEMBER 0001', nmax), nx, ay-28); setLS(x,0);
+    x.fillStyle = INK; x.font = '600 30px Anuphan, sans-serif'; x.fillText(sjFit(x, P.name||'MEMBER', nmax), nx, ay+8);
+    x.fillStyle = '#E0262F'; x.font = '700 15px Unbounded, sans-serif'; setLS(x, 1); x.fillText(sjFit(x, '✦ '+D.alias, nmax), nx, ay+36); setLS(x,0);
+    var mrz = 'TUVA<<0001<<'+String(D.alias).replace(/[^A-Z]/gi,'').toUpperCase()+'<<'+rankName.replace(/[^A-Z]/gi,'').toUpperCase()+'<<'+films+'FILMS<<SC'+pad(si,2)+'<<<<<<<<<<<<';
+    mono(17, MUT, 1.4); x.font = '700 17px Doto, monospace'; x.fillText(sjFit(x, mrz, CW).replace(/…$/,''), PL, ay+82); setLS(x,0);
+    x.textAlign = 'center'; mono(20, '#5E5A55', 6); x.fillText('TUVA · CINEMA MEMORIES', W/2, 1860); setLS(x,0);
     return c;
   });
+}
+function sjPick(id){
+  var el = document.createElement('div'); el.className = 'sjPickBg';
+  el.innerHTML = '<div class="sjPick" role="dialog" aria-modal="true" aria-label="เลือกแบบตั๋วสำหรับแชร์"><i class="sjGrab"></i><b>แชร์ซีนลงสตอรี่</b><span>เลือกสีตั๋ว · 9:16</span>'+
+    '<div class="sjPickRow"><button data-t="dark"><i class="sjMini d"></i>ตั๋วดำ</button><button data-t="cream"><i class="sjMini c"></i>ตั๋วครีม</button></div><button class="sjPickX" data-t="">ยกเลิก</button></div>';
+  document.body.appendChild(el);
+  var close = function(){ el.remove(); };
+  el.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b && e.target !== el) return; close(); if (b && b.getAttribute('data-t')) shareStory('scene', id+'|'+b.getAttribute('data-t')); });
 }
 function setTabs(active){
   var tabs = document.getElementById('tabs');
@@ -4852,7 +4911,7 @@ function yearHTML(){
 }
 document.addEventListener('click', function(e){ var b = e.target.closest('[data-x^="rm"]'); if (b) rmAct(b.getAttribute('data-x'), b); });
 
-var APP_VER = '0.15.0';
+var APP_VER = '0.15.1';
 var WHATS_NEW = [['SCENE JOURNAL','แท็บใหม่ SCENES · เก็บซีนที่ชอบเป็นม้วนวิดีโอ ปัดขึ้นลงหมุนดูได้ ใส่รูปได้ 4 รูป เขียนโน้ตได้ 2,000 ตัวอักษร แอปดึงแพนโทนสีจากซีนให้เอง 1 เรื่องเก็บได้หลายซีน และแชร์ลงสตอรี่ได้','#E0262F'],['ME + YEAR','รวมหน้า ME กับสรุปปีไว้ในหน้าเดียว เลื่อนลงมาเจอ MY YEAR ต่อจากบัตร Cinema ID','#FFB547'],['ลาก่อนห้องใต้หลังคา','เอาห้อง My Room ออก เพื่อให้ที่กับ Scene Journal','#8A847C']];
 var IG_URL = 'https://www.instagram.com/tuva.club/';
 function maybeWhatsNew(){
