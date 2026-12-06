@@ -147,6 +147,51 @@ textarea.inp{height:auto;min-height:96px;padding:12px 14px;resize:vertical;font-
 .marquee{width:100%;background:var(--paper);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink)}
 .bulbs{width:100%;display:flex;justify-content:space-between}
 .bulbs i{width:7px;height:7px;border-radius:4px;background:#3A332A}
+
+/* ===== v0.15 Scene Journal ===== */
+.sjCount{font:900 11px var(--mono2,Doto),monospace;font-family:Doto,monospace;letter-spacing:.2em;color:var(--muted,#8A847C)}
+.sjHead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:6px 0 0}
+.sjH1{font:700 26px/1.05 Unbounded,sans-serif;margin:0;letter-spacing:-.01em}
+.sjAdd{height:42px;padding:0 16px;border-radius:21px;background:#E0262F;color:#fff;display:inline-flex;align-items:center;font:600 11px Unbounded,sans-serif;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.sjAdd[aria-disabled=true]{opacity:.4;pointer-events:none}
+.sjStage{position:relative;height:calc(100dvh - var(--safe-t) - var(--safe-b) - 250px);min-height:380px;margin:4px -18px 0;overflow:hidden;touch-action:none;outline:none;-webkit-user-select:none;user-select:none}
+.sjItem{position:absolute;left:50%;top:50%;width:var(--w,354px);margin:calc(var(--w,354px)*-.265) 0 0 calc(var(--w,354px)/-2);display:block;will-change:transform;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+.sjItem.on .sjTape{filter:drop-shadow(0 18px 22px rgba(0,0,0,.7)) brightness(1.08)}
+.sjTape{position:relative;display:block;width:100%;aspect-ratio:800/424;pointer-events:none}
+.sjF{position:absolute;inset:0;z-index:2;background:url(room/vhs-sheet.webp) 0 0/200% 1600% no-repeat}
+.sjF.b{opacity:0}
+.sjLw{position:absolute;left:16.2%;right:14.2%;z-index:1;height:calc(17.75% + 1px);transform-origin:50% 0}
+.sjLab{position:relative;display:flex;align-items:center;gap:7px;height:100%;padding:0 7px 0 0;overflow:hidden;border-radius:2px;background:var(--c);color:var(--t)}
+.sjLab:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 50%,rgba(0,0,0,.18));box-shadow:inset 0 2px 3px rgba(0,0,0,.45);pointer-events:none}
+.sjTab{width:20px;align-self:stretch;display:grid;place-items:center;flex:none;background:var(--a);color:var(--at);font:900 6.5px Doto,monospace;letter-spacing:.08em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.sjTtl{flex:1;min-width:0;font-size:calc(var(--w,354px)*.038);letter-spacing:-.01em;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sjSub{display:flex;flex-direction:column;align-items:flex-end;max-width:26%;flex:none;font:700 calc(var(--w,354px)*.021)/1.35 Doto,monospace;letter-spacing:.05em;opacity:.8}
+.sjSub span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sjDots{display:flex;gap:2px;flex:none}.sjDots i{width:4px;height:calc(var(--w,354px)*.04);border-radius:1px}
+.sjOne{width:100%;max-width:400px;margin:calc(var(--w,354px)*-.165) auto calc(var(--w,354px)*-.155)}
+.sjEmpty{text-align:center;padding:30px 0}.sjEmpty p{color:var(--muted,#8A847C);margin:18px 0;line-height:1.6;font-size:14px}.sjEmpty .btn{margin:0 auto}
+.sjFilm{font:700 22px/1.15 Unbounded,Anuphan,sans-serif;margin:16px 0 4px}
+.sjMeta{font:900 11px Doto,monospace;letter-spacing:.18em;color:#8A847C;margin:0}
+.sjG{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:14px;overflow:hidden;margin-top:14px}
+.sjG img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.sjG.n1{grid-template-columns:1fr}.sjG.n3 img:first-child{grid-column:1 / -1}
+.sjSw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:12px}
+.sjSw i{display:block;height:44px;border-radius:5px}.sjSw b{display:block;font:700 8px Doto,monospace;margin-top:5px;color:#C9C2B8;letter-spacing:.02em}.sjSw small{display:block;font-size:7.5px;line-height:1.2;color:#8A847C;text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.sjNote{margin:16px 0 0;font-size:14.5px;line-height:1.7;color:#E5DED4;white-space:pre-wrap;overflow-wrap:anywhere}
+.sjAct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0 8px}.sjAct .btn{font-size:14px}
+.sjSlots{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sjSlot{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#151516;border:0;padding:0}
+.sjSlot img{width:100%;height:100%;object-fit:cover;display:block}
+.sjSlot.add{border:1.5px dashed #3A3A3D;color:#8A847C;font-size:28px;font-weight:200;cursor:pointer}
+.sjSlot.off{background:#111112;border:1px dashed #222224}
+.sjX{position:absolute;right:6px;top:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.sjLblRow{display:flex!important;justify-content:space-between;align-items:center}
+.sjRe{border:0;background:none;color:#E0262F;font:500 13px Anuphan,sans-serif;cursor:pointer;padding:4px 0}
+.sjCnt{font:700 11px Doto,monospace;color:#8A847C}
+.sjTa{min-height:150px;resize:vertical;line-height:1.6;padding-top:12px}
+.sjDel{margin-top:10px;color:#E0262F!important;border-color:rgba(224,38,47,.6)!important}
+html.fold-book .stage>.sjStage{height:calc(100dvh - 120px);width:100%;margin:0}
+html.fold-lap .stage>.sjStage{height:100%;width:100%;margin:0}
 @media (prefers-reduced-motion:no-preference){html:not(.reduce) .bulbs i{animation:chase 1.4s linear infinite;animation-delay:calc(var(--b)*-0.1s)}html:not(.reduce) .bulbs.fast i{animation-duration:.5s}}
 @keyframes chase{0%,60%{background:#3A332A}70%,90%{background:#D9A656;box-shadow:0 0 6px #D9A656}}
 .marquee h1{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1}
@@ -1377,8 +1422,8 @@ html.fold-lap .deck{display:flex;flex-direction:column;position:relative;margin:
   <a href="#home" data-tab="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/></svg><span>BOOTH</span></a>
   <a href="#collection" data-tab="collection" id="tabCollection"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg><span>COLLECTION</span></a>
   <a href="#gacha" data-tab="gacha" aria-label="Movie Roulette"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="2.5"/><path d="M7.5 9v6M12.5 9v6"/><path d="M17.5 14h2.2V7.5"/><circle cx="19.7" cy="5.6" r="1.7" fill="currentColor"/></svg><span>ROULETTE</span></a>
+  <a href="#scenes" data-tab="scenes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="12" r="2.2"/><circle cx="15.5" cy="12" r="2.2"/><path d="M10.7 12h2.6"/></svg><span>SCENES</span></a>
   <a href="#me" data-tab="me"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4a4 4 0 1 0 .01 0z M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>ME</span></a>
-  <a href="#year" data-tab="year"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 20V11 M12 20V5 M18 20v-6"/></svg><span>YEAR</span></a>
 </div></nav>
 <input type="file" id="filePoster" accept="image/*" class="sr" tabindex="-1" aria-hidden="true">
 <input type="file" id="filePhoto" accept="image/*" class="sr" tabindex="-1" aria-hidden="true">
@@ -1484,7 +1529,7 @@ function blankFilter(year){ return {year:year||'all', genre:'', month:'', venue:
 var S = {
   tickets: [], watch: [], profile: {name:'', photoId:null, seat:'', snack:'', cinema:'', obsessed:'', favGenres:[], top10:[]}, wdraft: null, gachaReleased: false, meta: {nextNo:1, recentVenues:[], recentCompanions:[]},
   urls: {}, filter: blankFilter(), yearView: null, yearMode: 'overview', calMonth: null,
-  draft: null, flipped: false, camReturn: '#new'
+  draft: null, flipped: false, camReturn: '#new', scenes: [], sdraft: null
 };
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
@@ -1675,7 +1720,7 @@ function foldCalc(){
 }
 foldCalc();
 var foldT; window.addEventListener('resize', function(){ clearTimeout(foldT); foldT = setTimeout(function(){ if (foldCalc() && typeof render==='function') render(); }, 160); });
-var FOLD_STAGE = {home:'.kwall', gacha:'.kwall', me:'.rmStage', collection:'.cab', year:'.yboard', 'new':'.fmach', edit:'.fmach'};
+var FOLD_STAGE = {home:'.kwall', gacha:'.kwall', me:'.id2', scenes:'.sjStage', collection:'.cab', year:'.yboard', 'new':'.fmach', edit:'.fmach'};
 function foldWrap(){
   var c = document.documentElement.classList, V = document.getElementById('view');
   if (!c.contains('fold-book') && !c.contains('fold-lap')) return;
@@ -1708,16 +1753,207 @@ function lapHomeHTML(n, ri, cy, ch, nr, wn){
     '<div class="deck"><div class="dstat">'+
       '<a href="#collection"><span>TICKETS</span><b>'+n+'</b></a>'+
       '<a href="#year"><span>GOAL '+cy+'</span><b>'+(ch?ch.n+'/'+ch.goal:'SET')+'</b></a>'+
-      '<a href="#me"><span>NEXT ITEM</span><b>'+(need>0?need+' FILM'+(need>1?'S':''):'ALL')+'</b></a>'+
+      '<a href="#scenes"><span>SCENES</span><b>'+(S.scenes||[]).length+'</b></a>'+
       '<a href="#watch"><span>IN CINEMAS</span><b>'+(nr==null?'—':(nr===0?'TODAY':nr+'d'))+'</b></a></div>'+
     '<div class="dkeys">'+
       '<a class="dk red" href="#new" data-act="start"><span>01 · PRINT</span><div><b>PRESS START</b><small>พิมพ์ตั๋วใบใหม่จากตู้ด้านบน</small></div>'+SV('<rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M7 7v10M17 7v10"/>').replace('<svg','<svg class="pic"')+'</a>'+
       '<a class="dk amb" href="#gacha"><i class="led"></i><span>02 · ROULETTE</span><div><b>PULL</b><small>'+(pool?'สุ่มจาก '+pool+' เรื่อง':'ยังไม่มีเรื่องให้สุ่ม')+'</small></div></a>'+
       '<a class="dk" href="#collection"><span>03</span><div>'+SV('<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>')+'<b>COLLECTION</b></div></a>'+
-      '<a class="dk" href="#me"><span>04</span><div>'+SV('<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>')+'<b>MY ROOM</b></div></a>'+
-      '<a class="dk" href="#year"><span>05</span><div>'+SV('<path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/>')+'<b>YEAR</b></div></a>'+
+      '<a class="dk" href="#scenes"><span>04</span><div>'+SV('<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="8.5" cy="12" r="2.2"/><circle cx="15.5" cy="12" r="2.2"/>')+'<b>SCENES</b></div></a>'+
+      '<a class="dk" href="#me"><span>05</span><div>'+SV('<circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1.5-3.2 4-4.8 7-4.8s5.5 1.6 7 4.8"/>')+'<b>ME · YEAR</b></div></a>'+
       '<a class="dk wl" href="#watch">'+SV('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>')+'<div><b>WATCHLIST</b><small>หนังที่อยากดู '+wn+' เรื่อง</small></div><span>06 →</span></a>'+
     '</div></div>';
+}
+/* ================= SCENE JOURNAL (v0.15) ================= */
+var SJ_RECT = [[0.0092, 0.0587], [0.0142, 0.0784], [0.0228, 0.1012], [0.0352, 0.1271], [0.051, 0.1559], [0.0703, 0.1872], [0.0928, 0.2209], [0.1185, 0.2568], [0.147, 0.2945], [0.1782, 0.3338], [0.2119, 0.3743], [0.2478, 0.4158], [0.2856, 0.458], [0.325, 0.5004], [0.3658, 0.5429], [0.4075, 0.585], [0.4497, 0.6268], [0.4922, 0.6676], [0.5348, 0.7072], [0.5772, 0.7452], [0.6189, 0.7813], [0.6597, 0.8153], [0.6994, 0.8469], [0.7375, 0.8758], [0.7738, 0.9019], [0.808, 0.9249], [0.8399, 0.9447], [0.8691, 0.9611], [0.8956, 0.974], [0.9191, 0.9833], [0.9394, 0.9889]];
+var SJ_NAMES = [['Midnight Charcoal',14,15,16],['Graphite',28,30,32],['Espresso',43,33,25],['Burnt Sienna',107,74,47],['Candlelight Amber',212,164,74],['Warm Cream',230,215,184],['Teal Shadow',47,79,79],['Deep Teal',19,51,58],['Storm Blue',61,91,99],['Dusty Rose',214,150,150],['Cinema Red',196,64,52],['Mustard',190,160,60],['Olive',112,118,60],['Slate',120,124,120],['Clay',170,110,100],['Sand',170,150,130],['Peach Haze',240,180,150],['Sunset Coral',206,112,70],['Bubblegum',222,140,150],['Paper',236,224,210],['Sky Glass',170,200,220],['Mauve',150,110,110],['Smoke',90,80,70],['Ink Navy',20,28,48],['Moss',70,90,60],['Lilac',180,160,210],['Plum',90,50,90],['Sea Glass',130,190,170],['Forest',30,60,45],['Violet Night',50,40,80],['Rust',150,70,40],['Fog',180,184,184],['Cobalt',52,87,175],['Lemon',235,215,110],['Neon Pink',230,80,150],['Jade',60,150,110],['Night Blue',25,40,80],['Ochre',200,140,60],['Wine',100,30,40],['Bone',220,210,190]];
+function saveScenes(){ return DB.put('meta', S.scenes, 'scenes').catch(function(){}); }
+function sceneById(id){ return (S.scenes||[]).filter(function(s){ return s.id===id; })[0]; }
+function sjHex(c){ return '#'+c.map(function(v){ return ('0'+Math.round(v).toString(16)).slice(-2); }).join('').toUpperCase(); }
+function sjLum(h){ var n = parseInt(h.slice(1),16); return (.3*(n>>16)+.59*((n>>8)&255)+.11*(n&255))/255; }
+function sjPalette(ids, seed){
+  return Promise.all(ids.map(function(id){ return loadImg(S.urls[id]); })).then(function(imgs){
+    var c = document.createElement('canvas'); c.width = 64; c.height = 36; var x = c.getContext('2d'), px = [];
+    imgs.forEach(function(im){ if (!im) return; x.clearRect(0,0,64,36); drawCover(x, im, 0, 0, 64, 36); var d = x.getImageData(0,0,64,36).data; for (var i=0;i<d.length;i+=4) px.push([d[i],d[i+1],d[i+2]]); });
+    if (!px.length) return [];
+    var k = 7, s = (seed||1)*9301+49297, rnd = function(){ s = (s*9301+49297)%233280; return s/233280; }, C = [];
+    for (var i=0;i<k;i++) C.push(px[Math.floor(rnd()*px.length)].slice());
+    for (var it=0; it<10; it++) {
+      var sum = C.map(function(){ return [0,0,0,0]; });
+      px.forEach(function(p){ var b=0, bd=1e9; for (var j=0;j<k;j++){ var dd=(p[0]-C[j][0])*(p[0]-C[j][0])+(p[1]-C[j][1])*(p[1]-C[j][1])+(p[2]-C[j][2])*(p[2]-C[j][2]); if (dd<bd){bd=dd;b=j;} } var q=sum[b]; q[0]+=p[0];q[1]+=p[1];q[2]+=p[2];q[3]++; });
+      C = C.map(function(c,j){ var q=sum[j]; return q[3] ? [q[0]/q[3],q[1]/q[3],q[2]/q[3]] : px[Math.floor(rnd()*px.length)].slice(); });
+    }
+    C.sort(function(a,b){ return (.3*a[0]+.59*a[1]+.11*a[2])-(.3*b[0]+.59*b[1]+.11*b[2]); });
+    var used = {};
+    return C.map(function(c){ var best=null, bd=1e9; SJ_NAMES.forEach(function(n){ if (used[n[0]]) return; var dd=(c[0]-n[1])*(c[0]-n[1])+(c[1]-n[2])*(c[1]-n[2])+(c[2]-n[3])*(c[2]-n[3]); if (dd<bd){bd=dd;best=n[0];} }); used[best]=1; return [sjHex(c), best]; });
+  });
+}
+function sjColors(s){
+  var p = s.pal && s.pal.length ? s.pal : [['#3A3A3D','Graphite'],['#55555A',''],['#77777C',''],['#8A8A8F',''],['#A5A5A9',''],['#C4C0B8',''],['#E8E2D6','']];
+  var c = p[Math.min(p.length-1, Math.floor(p.length*.62))][0], a = p[p.length-1][0];
+  if (sjLum(c) < .14) { c = p[p.length-1][0]; a = p[1][0]; }
+  return {c:c, a:a, t: sjLum(c)>.55?'#141313':'#F7F2EA', at: sjLum(a)>.55?'#141313':'#F7F2EA', dots: p.slice(2,6).map(function(x){ return x[0]; })};
+}
+var SJ_FONTS = ["'Unbounded',sans-serif", "'Jost',sans-serif", "'DM Mono',monospace", "'Unbounded',sans-serif"];
+function sjFont(s){ var th = /[฀-๿]/.test(s.title||''); if (th) return "'Anuphan',sans-serif"; var hsh=0; String(s.id).split('').forEach(function(ch){ hsh=(hsh*31+ch.charCodeAt(0))|0; }); return SJ_FONTS[Math.abs(hsh)%SJ_FONTS.length]; }
+function sjLabel(s){
+  var k = sjColors(s);
+  return '<span class="sjLab" style="--c:'+k.c+';--t:'+k.t+';--a:'+k.a+';--at:'+k.at+'"><span class="sjTab">VHS</span><span class="sjTtl" style="font-family:'+sjFont(s)+'">'+esc(s.title||'UNTITLED SCENE')+'</span>'+
+    '<span class="sjSub"><span>'+esc((s.film||'').toUpperCase())+'</span><span>NO.'+pad(s.no||0,4)+'</span></span><span class="sjDots">'+k.dots.map(function(d){ return '<i style="background:'+d+'"></i>'; }).join('')+'</span></span>';
+}
+function sjTapeHTML(s, cls){ return '<span class="sjTape '+(cls||'')+'"><span class="sjF a"></span><span class="sjF b"></span><span class="sjLw">'+sjLabel(s)+'</span></span>'; }
+function sjSorted(){ return (S.scenes||[]).slice().sort(function(a,b){ return (b.createdAt||0)-(a.createdAt||0); }); }
+function viewScenes(){
+  setTabs('scenes');
+  var L = sjSorted(), films = {}; L.forEach(function(s){ films[s.film||'']=1; });
+  V.innerHTML = '<div class="top hdr">'+logoHTML(22)+'<span class="sjCount">'+L.length+' SCENES · '+Object.keys(films).length+' FILMS</span></div>'+
+    '<div class="sjHead"><h1 class="sjH1">SCENE<br>JOURNAL</h1><a class="sjAdd" href="#scenenew"'+(S.tickets.length?'':' aria-disabled="true"')+'>+ NEW SCENE</a></div>'+
+    (L.length ? '<div class="sjStage" id="sjStage" tabindex="0" role="listbox" aria-label="ม้วนซีนของฉัน">'+L.map(function(s,i){ return '<a class="sjItem" href="#scene/'+encodeURIComponent(s.id)+'" data-i="'+i+'" aria-label="'+esc((s.film||'')+' · '+(s.title||''))+'">'+sjTapeHTML(s)+'</a>'; }).join('')+'</div>'
+      : '<div class="sjEmpty"><div class="sjOne">'+sjTapeHTML({id:'x',title:'YOUR FIRST SCENE',film:'TUVA',no:0})+'</div><p>เก็บซีนที่ชอบจากหนังแต่ละเรื่อง<br>ใส่รูปได้ 4 รูป · เขียนโน้ต · ได้แพนโทนสีของซีน</p>'+
+        (S.tickets.length ? '<a class="btn" href="#scenenew" style="max-width:260px">+ เพิ่มซีนแรก</a>' : '<a class="btn" href="#new" style="max-width:260px">พิมพ์ตั๋วใบแรกก่อน</a>')+'</div>');
+  if (L.length) sjDrum(); else sjStatic(V.querySelector('.sjOne .sjTape'), 0);
+}
+function sjFrameStyle(el, deg){
+  var f = (Math.max(-75, Math.min(75, deg)) + 75) / 5, i0 = Math.floor(f), i1 = Math.min(30, i0+1), t = f - i0;
+  var fa = el.children[0], fb = el.children[1], lw = el.children[2];
+  var pos = function(i){ return (i%2)*100+'% '+(Math.floor(i/2)/15*100)+'%'; };
+  fa.style.backgroundPosition = pos(i0); fb.style.backgroundPosition = pos(i1); fb.style.opacity = t.toFixed(3);
+  var r0 = SJ_RECT[i0], r1 = SJ_RECT[i1], y0 = r0[0]+(r1[0]-r0[0])*t, y1 = r0[1]+(r1[1]-r0[1])*t;
+  lw.style.top = (y0*100)+'%'; lw.style.transform = 'scaleY('+((y1-y0)/(0.585-0.4075)).toFixed(3)+')';
+}
+function sjStatic(el, deg){ if (!el) return; var box = el.parentNode; if (box && box.classList.contains('sjOne')) box.style.setProperty('--w', box.offsetWidth+'px'); sjFrameStyle(el, deg||0); }
+function sjDrum(){
+  var st = document.getElementById('sjStage'); if (!st) return;
+  var items = Array.prototype.slice.call(st.querySelectorAll('.sjItem')), n = items.length, STEP = 23;
+  var D = S.sjDrum || (S.sjDrum = {p:0}); D.p = Math.max(0, Math.min(n-1, D.p||0)); var p = D.p, v = 0, target = Math.round(p), drag = null, raf = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lay(){
+    var w = Math.min(st.clientWidth - 36, 400), Rr = Math.min(st.clientHeight*.5, w*.9);
+    st.style.setProperty('--w', w+'px');
+    items.forEach(function(a, i){
+      var th = (i-p)*STEP; if (Math.abs(th) > 80) { a.style.visibility = 'hidden'; return; } a.style.visibility = 'visible';
+      var c = Math.cos(th*Math.PI/180), near = Math.max(0, 1-Math.abs(i-p)*1.6);
+      sjFrameStyle(a.firstChild, th);
+      a.style.transform = 'translate3d(0,'+(Math.sin(th*Math.PI/180)*Rr).toFixed(1)+'px,0) scale('+((0.86+0.14*c)*(1+near*0.1)).toFixed(3)+')';
+      a.style.zIndex = Math.round(c*100) + (near>.5?100:0); a.style.opacity = (0.35+0.65*Math.pow(c,1.5)).toFixed(2);
+      a.classList.toggle('on', near > .6); a.tabIndex = near > .6 ? 0 : -1;
+    });
+  }
+  function tick(){
+    raf = 0; if (!st.isConnected) return;
+    if (!drag) { if (reduce) p = target; else { v += (target-p)*.14; v *= .7; p += v; } if (Math.abs(target-p) < .001 && Math.abs(v) < .001) { p = target; v = 0; } }
+    D.p = p; lay(); if (drag || p !== target) raf = requestAnimationFrame(tick);
+  }
+  function go(){ if (!raf) raf = requestAnimationFrame(tick); }
+  var cl = function(x){ return Math.max(0, Math.min(n-1, x)); };
+  st.addEventListener('pointerdown', function(e){ drag = {y:e.clientY, p0:p, t:performance.now(), m:0, id:e.pointerId}; go(); });
+  st.addEventListener('pointermove', function(e){ if (!drag) return; var dd = (drag.y-e.clientY)/90; drag.m = Math.max(drag.m, Math.abs(dd)); if (drag.m > .05 && !drag.cap) { try { st.setPointerCapture(drag.id); } catch(x){} drag.cap = 1; } p = Math.max(-.4, Math.min(n-.6, drag.p0+dd)); });
+  var end = function(){ if (!drag) return; var sp = (p-drag.p0)/Math.max(60, performance.now()-drag.t)*260; D.moved = drag.m > .05; if (D.moved) target = cl(Math.round(p+Math.max(-3, Math.min(3, sp)))); drag = null; v = 0; go(); };
+  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  st.addEventListener('click', function(e){ var a = e.target.closest('.sjItem'); if (!a) return; if (D.moved) { e.preventDefault(); D.moved = false; return; } var i = +a.getAttribute('data-i'); if (i !== Math.round(p)) { e.preventDefault(); target = i; go(); } });
+  st.addEventListener('wheel', function(e){ e.preventDefault(); target = cl(target + (e.deltaY>0?1:-1)); go(); }, {passive:false});
+  st.addEventListener('keydown', function(e){ if (e.key==='ArrowDown'){ e.preventDefault(); target = cl(target+1); go(); } if (e.key==='ArrowUp'){ e.preventDefault(); target = cl(target-1); go(); } });
+  lay(); window.addEventListener('resize', function(){ if (st.isConnected) lay(); });
+}
+function viewScene(id){
+  setTabs('scenes'); var s = sceneById(id);
+  if (!s) { location.hash = '#scenes'; return; }
+  var same = sjSorted().filter(function(x){ return x.film===s.film; }), idx = same.indexOf(s);
+  var imgs = (s.imgs||[]).filter(function(b){ return S.urls[b]; });
+  V.innerHTML = '<div class="top"><a class="icon ghost" href="#scenes" aria-label="ย้อนกลับ">'+IC.back+'</a><span class="sjCount">SCENE '+(idx+1)+' / '+same.length+'</span><a class="icon ghost" href="#sceneedit/'+encodeURIComponent(s.id)+'" aria-label="แก้ไขซีน">'+IC.edit+'</a></div>'+
+    '<div class="sjOne">'+sjTapeHTML(s)+'</div>'+
+    '<h1 class="sjFilm">'+esc(s.film||'')+'</h1><p class="sjMeta">NO.'+pad(s.no||0,4)+(s.date?' · '+esc(fmtDateEn ? fmtDateEn(s.date) : s.date):'')+'</p>'+
+    (imgs.length ? '<div class="sjG n'+imgs.length+'">'+imgs.map(function(b){ return '<img src="'+S.urls[b]+'" alt="">'; }).join('')+'</div>' : '')+
+    (s.pal && s.pal.length ? '<div class="sjSw">'+s.pal.map(function(c){ return '<div><i style="background:'+c[0]+'"></i><b>'+c[0]+'</b><small>'+esc(c[1])+'</small></div>'; }).join('')+'</div>' : '')+
+    (s.note ? '<p class="sjNote">'+esc(s.note)+'</p>' : '')+
+    '<div class="sjAct"><a class="btn out" href="#scenenew/'+encodeURIComponent(s.ticketId||'')+'">+ ซีนอื่นจากเรื่องนี้</a><button class="btn" data-act="sjShare" data-v="'+esc(s.id)+'">'+IC.share+' แชร์ซีน</button></div>';
+  sjStatic(V.querySelector('.sjOne .sjTape'), 0);
+}
+function fmtDateEn(d){ if (!d) return ''; var m = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC']; var p = String(d).split('-'); return p.length===3 ? p[2]+' '+m[+p[1]-1]+' '+p[0] : d; }
+function viewSceneForm(id, tid){
+  setTabs(null);
+  if (!S.tickets.length) { location.hash = '#scenes'; return; }
+  if (!S.sdraft || S.sdraft._for !== (id||'new:'+(tid||''))) {
+    var s = id ? sceneById(id) : null;
+    if (id && !s) { location.hash = '#scenes'; return; }
+    var tk = S.tickets.slice().sort(function(a,b){ return (b.no||0)-(a.no||0); });
+    var t0 = tid ? S.tickets.filter(function(t){ return t.id===tid; })[0] : null;
+    S.sdraft = s ? JSON.parse(JSON.stringify(s)) : {id:null, ticketId:(t0||tk[0]).id, title:'', note:'', imgs:[], pal:[], seed:1};
+    S.sdraft._for = id||'new:'+(tid||''); S.sdraft._del = 0;
+  }
+  var d = S.sdraft, tk = S.tickets.slice().sort(function(a,b){ return (b.no||0)-(a.no||0); });
+  var opts = tk.map(function(t){ return '<option value="'+esc(t.id)+'"'+(t.id===d.ticketId?' selected':'')+'>NO.'+pad(t.no||0,4)+' · '+esc(t.title)+'</option>'; }).join('');
+  var slots = ''; for (var i=0;i<4;i++) { var b = d.imgs[i]; slots += b && S.urls[b] ? '<div class="sjSlot"><img src="'+S.urls[b]+'" alt=""><button type="button" class="sjX" data-act="sjDelImg" data-v="'+i+'" aria-label="ลบรูปที่ '+(i+1)+'">×</button></div>' : '<button type="button" class="sjSlot add" data-act="sjAddImg" aria-label="เพิ่มรูปซีน">+</button>'; if (!b) { for (var j=i+1;j<4;j++) slots += '<div class="sjSlot off"></div>'; break; } }
+  V.innerHTML = '<div class="top"><a class="icon ghost" href="'+(d.id?'#scene/'+encodeURIComponent(d.id):'#scenes')+'" aria-label="ย้อนกลับ" data-act="sjCancel">'+IC.back+'</a><h1 class="c">'+(d.id?'แก้ไขซีน':'ซีนใหม่')+'</h1><span style="width:44px"></span></div>'+
+    '<form id="sjf" novalidate>'+
+    '<div class="field"><label for="sj1">หนังเรื่อง</label><select class="inp" id="sj1" name="t">'+opts+'</select></div>'+
+    '<div class="field"><label for="sj2">ชื่อซีน</label><input class="inp" id="sj2" name="title" maxlength="40" value="'+esc(d.title)+'" placeholder="เช่น ROOFTOP LIGHTS" autocomplete="off"></div>'+
+    '<div class="field"><span class="lbl">รูปซีน · '+d.imgs.length+' / 4</span><div class="sjSlots">'+slots+'</div></div>'+
+    '<div class="field"><span class="lbl sjLblRow"><span>PALETTE · AUTO</span>'+(d.imgs.length?'<button type="button" class="sjRe" data-act="sjRepal">↻ ดึงสีใหม่</button>':'')+'</span><div id="sjPal">'+(d.pal.length?sjSwHTML(d.pal):'<p class="small muted">ใส่รูปแล้วแอปจะดึงสีจากซีนให้เอง</p>')+'</div></div>'+
+    '<div class="field"><label for="sj3" class="sjLblRow"><span>โน้ตถึงซีนนี้</span><span class="sjCnt" id="sjCnt">'+d.note.length+' / 2000</span></label><textarea class="inp sjTa" id="sj3" name="note" maxlength="2000" rows="7" placeholder="ทำไมถึงชอบซีนนี้ สี แสง ดนตรี หรือความรู้สึกตอนดู">'+esc(d.note)+'</textarea></div>'+
+    '<button type="submit" class="btn">'+(d.id?'บันทึกซีน':'เก็บซีนนี้')+'</button>'+
+    (d.id?'<button type="button" class="btn out sjDel" data-act="sjDelete">'+(d._del?'แตะอีกครั้งเพื่อลบซีนนี้':'ลบซีนนี้')+'</button>':'')+'</form>';
+  var f = document.getElementById('sjf');
+  f.addEventListener('input', function(e){ var t = e.target; if (t.name==='note') { d.note = t.value.slice(0,2000); document.getElementById('sjCnt').textContent = d.note.length+' / 2000'; } else if (t.name==='title') d.title = t.value; });
+  f.addEventListener('change', function(e){ if (e.target.name==='t') d.ticketId = e.target.value; });
+  f.addEventListener('submit', function(e){ e.preventDefault(); sjSave(); });
+}
+function sjSwHTML(p){ return '<div class="sjSw">'+p.map(function(c){ return '<div><i style="background:'+c[0]+'"></i><b>'+c[0]+'</b><small>'+esc(c[1])+'</small></div>'; }).join('')+'</div>'; }
+function sjRepal(){ var d = S.sdraft; if (!d) return; if (!d.imgs.length) { d.pal = []; var el0 = document.getElementById('sjPal'); if (el0) el0.innerHTML = '<p class="small muted">ใส่รูปแล้วแอปจะดึงสีจากซีนให้เอง</p>'; return; }
+  sjPalette(d.imgs, d.seed||1).then(function(p){ d.pal = p; var el = document.getElementById('sjPal'); if (el) el.innerHTML = sjSwHTML(p); }); }
+function sjSave(){
+  var d = S.sdraft; if (!d) return;
+  var t = S.tickets.filter(function(x){ return x.id===d.ticketId; })[0];
+  if (!t) { toast('เลือกหนังก่อนนะ'); return; }
+  if (!d.imgs.length) { toast('ใส่รูปซีนอย่างน้อย 1 รูป'); return; }
+  var rec = {id: d.id || uid(), ticketId: t.id, film: t.title, no: t.no, date: t.date, title: (d.title||'').trim().slice(0,40), note: (d.note||'').slice(0,2000), imgs: d.imgs.slice(0,4), pal: d.pal||[], createdAt: d.createdAt || Date.now(), updatedAt: Date.now()};
+  var ix = -1; S.scenes.forEach(function(s,i){ if (s.id===rec.id) ix = i; });
+  if (ix>=0) S.scenes[ix] = rec; else S.scenes.push(rec);
+  S.sdraft = null; S.sjDrum = {p:0};
+  saveScenes().then(function(){ toast(ix>=0?'บันทึกแล้ว':'เก็บซีนแล้ว'); location.hash = '#scene/'+encodeURIComponent(rec.id); });
+}
+function sjAct(a, el){
+  var d = S.sdraft;
+  if (a==='sjAddImg' && d) { if (d.imgs.length>=4) return; pickFile('filePhoto').then(function(file){ if (!file) return; return cropToBlob(file, 1280, 720).then(saveBlob).then(function(id){ d.imgs.push(id); d.seed = 1; render(); sjRepal(); }); }).catch(function(){ toast('ใส่รูปไม่สำเร็จ'); }); }
+  else if (a==='sjDelImg' && d) { var i = +el.getAttribute('data-v'); d.imgs.splice(i,1); render(); sjRepal(); }
+  else if (a==='sjRepal' && d) { d.seed = (d.seed||1)+1; sjRepal(); }
+  else if (a==='sjDelete' && d) { if (!d._del) { d._del = 1; el.textContent = 'แตะอีกครั้งเพื่อลบซีนนี้'; return; } S.scenes = S.scenes.filter(function(s){ return s.id!==d.id; }); S.sdraft = null; S.sjDrum = {p:0}; saveScenes().then(function(){ toast('ลบซีนแล้ว'); location.hash = '#scenes'; }); }
+  else if (a==='sjCancel') { S.sdraft = null; }
+  else if (a==='sjShare') shareStory('scene', el.getAttribute('data-v'));
+}
+document.addEventListener('click', function(e){ var b = e.target.closest('[data-act^="sj"]'); if (b) { if (b.tagName==='BUTTON') e.preventDefault(); sjAct(b.getAttribute('data-act'), b); } });
+function storyScene(id){
+  var s = sceneById(id); if (!s) return Promise.reject(new Error('none'));
+  var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+  return Promise.all([(document.fonts && document.fonts.ready) || null].concat((s.imgs||[]).map(function(b){ return loadImg(S.urls[b]); }))).then(function(r){
+    var imgs = r.slice(1).filter(Boolean), M = 64, th = function(t){ return /[฀-๿]/.test(t||''); };
+    x.fillStyle = '#0B0B0C'; x.fillRect(0,0,W,H);
+    drawLogo(x, M, 96, 26, 'left');
+    x.fillStyle = '#8A847C'; x.font = '900 22px Doto, monospace'; setLS(x, 6); x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillText('SCENE JOURNAL', W-M, 98); setLS(x, 0);
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#F3EEE6';
+    var fs = 64; x.font = '700 '+fs+'px '+(th(s.film)?'Anuphan':'Unbounded')+', Anuphan, sans-serif'; while (x.measureText(s.film||'').width > W-2*M && fs > 30) { fs -= 2; x.font = '700 '+fs+'px '+(th(s.film)?'Anuphan':'Unbounded')+', Anuphan, sans-serif'; }
+    x.fillText(s.film||'', M, 222);
+    var sub = (s.title ? s.title+' · ' : '')+fmtDateEn(s.date);
+    x.fillStyle = '#8A847C'; if (th(sub)) { x.font = '400 26px Anuphan, sans-serif'; } else { x.font = '900 22px Doto, monospace'; setLS(x, 4); }
+    x.fillText(sub, M, 268); setLS(x, 0);
+    var gx = M, gy = 300, gw = W-2*M, gh = 535, g = 8, n = imgs.length, cells = [];
+    if (n===1) cells = [[gx,gy,gw,gh]];
+    else if (n===2) cells = [[gx,gy,gw,(gh-g)/2],[gx,gy+(gh+g)/2,gw,(gh-g)/2]];
+    else if (n===3) cells = [[gx,gy,gw,(gh-g)/2],[gx,gy+(gh+g)/2,(gw-g)/2,(gh-g)/2],[gx+(gw+g)/2,gy+(gh+g)/2,(gw-g)/2,(gh-g)/2]];
+    else cells = [[gx,gy,(gw-g)/2,(gh-g)/2],[gx+(gw+g)/2,gy,(gw-g)/2,(gh-g)/2],[gx,gy+(gh+g)/2,(gw-g)/2,(gh-g)/2],[gx+(gw+g)/2,gy+(gh+g)/2,(gw-g)/2,(gh-g)/2]];
+    imgs.slice(0,4).forEach(function(im,i){ var q = cells[i]; drawCover(x, im, q[0], q[1], q[2], q[3]); });
+    var P = (s.pal||[]).slice(0,7), sw = P.length ? (gw-(P.length-1)*10)/P.length : 0, sy = gy+gh+34;
+    P.forEach(function(p,i){ var px = M+i*(sw+10); x.fillStyle = p[0]; x.fillRect(px, sy, sw, 110);
+      x.fillStyle = '#E5DED4'; x.font = '700 19px Doto, monospace'; x.textAlign = 'center'; x.fillText(p[0], px+sw/2, sy+142);
+      x.fillStyle = '#8A847C'; x.font = '500 14px Jost, Anuphan, sans-serif'; setLS(x, 2);
+      var words = String(p[1]||'').toUpperCase().split(' '), l1 = words[0]||'', l2 = words.slice(1).join(' ');
+      x.fillText(l1, px+sw/2, sy+166); if (l2) x.fillText(l2, px+sw/2, sy+184); setLS(x, 0); });
+    x.textAlign = 'center';
+    if (s.note) { var q = s.note.replace(/\s+/g,' ').trim(); if (q.length > 46) q = q.slice(0,46)+'…'; x.fillStyle = '#C9C2B8'; x.font = '300 30px Anuphan, sans-serif'; x.fillText('“'+q+'”', W/2, 1180); }
+    x.strokeStyle = '#6B4A2F'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(M, 1272); x.lineTo(W/2-190, 1272); x.moveTo(W/2+190, 1272); x.lineTo(W-M, 1272); x.stroke();
+    x.fillStyle = '#D4A24A'; x.font = '400 24px Jost, Anuphan, sans-serif'; setLS(x, 12); x.textBaseline = 'middle'; x.fillText('COLOR PALETTE', W/2+6, 1272); setLS(x, 0);
+    return c;
+  });
 }
 function setTabs(active){
   var tabs = document.getElementById('tabs');
@@ -3046,7 +3282,7 @@ function storyPersona(){
   });
 }
 function shareStory(kind, arg){
-  var job = kind==='room' ? storyRoom() : kind==='id' ? storyID() : kind==='rank' ? storyRank(arg!=null ? arg : Math.max(0, rankOf(S.tickets.length))) : kind==='shelf' ? storyShelf(String(arg || S.yearView || todayISO().slice(0,4))) : kind==='vend' ? storyVend(colShareYear()) : kind==='spines' ? storySpines(colShareYear()) : storyPersona();
+  var job = kind==='scene' ? storyScene(arg) : kind==='room' ? storyRoom() : kind==='id' ? storyID() : kind==='rank' ? storyRank(arg!=null ? arg : Math.max(0, rankOf(S.tickets.length))) : kind==='shelf' ? storyShelf(String(arg || S.yearView || todayISO().slice(0,4))) : kind==='vend' ? storyVend(colShareYear()) : kind==='spines' ? storySpines(colShareYear()) : storyPersona();
   toast('กำลังสร้างรูป…');
   return job.then(function(c){ return canvasBlob(c, 'image/png'); }).then(function(b){ return shareBlob(b, 'story-'+kind+'.png', 'Tuva'); }).catch(function(){ toast('สร้างรูปไม่สำเร็จ'); });
 }
@@ -3443,6 +3679,7 @@ function render(){
   var ids = [];
   S.tickets.forEach(function(t){ ids.push(t.posterId); (t.photoIds||[]).forEach(function(p){ ids.push(p); }); });
   S.watch.forEach(function(w){ ids.push(w.posterId); }); ids.push(S.profile.photoId);
+  (S.scenes||[]).forEach(function(s){ (s.imgs||[]).forEach(function(b){ ids.push(b); }); }); if (S.sdraft) (S.sdraft.imgs||[]).forEach(function(b){ ids.push(b); });
   if (r!=='watchnew' && r!=='watchedit') S.wdraft = null;
   loadURLs(ids).then(function(){
     if (r==='new') viewForm(null);
@@ -3451,7 +3688,11 @@ function render(){
     else if (r==='cam') viewCam();
     else if (r==='collection') viewCollection();
     else if (r==='ticket') viewTicket(arg);
-    else if (r==='year') viewYear();
+    else if (r==='year') viewMe();
+    else if (r==='scenes') viewScenes();
+    else if (r==='scene') viewScene(arg);
+    else if (r==='scenenew') viewSceneForm(null, arg);
+    else if (r==='sceneedit') viewSceneForm(arg);
     else if (r==='settings') viewSettings();
     else if (r==='passport') viewPassport();
     else if (r==='watch') viewWatch();
@@ -3689,11 +3930,12 @@ function blobToDataURL(b){ return new Promise(function(res){ var r = new FileRea
 function dataURLToBlob(u){ var p = u.split(','), mime = p[0].match(/:(.*?);/)[1], bin = atob(p[1]), arr = new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i); return new Blob([arr], {type:mime}); }
 function exportBackup(){
   var ids = {}; S.tickets.forEach(function(t){ if (t.posterId) ids[t.posterId]=1; (t.photoIds||[]).forEach(function(p){ ids[p]=1; }); }); S.watch.forEach(function(w){ if (w.posterId) ids[w.posterId]=1; }); if (S.profile.photoId) ids[S.profile.photoId]=1;
+  (S.scenes||[]).forEach(function(s){ (s.imgs||[]).forEach(function(b){ ids[b]=1; }); });
   var blobs = {};
   Promise.all(Object.keys(ids).map(function(id){ return DB.get('blobs', id).then(function(b){ if (b) return blobToDataURL(b).then(function(u){ blobs[id]=u; }); }); }))
   .then(function(){
     var data = { app:'memory-ticket-booth', version:2, exportedAt:new Date().toISOString(), meta:{ nextNo:S.meta.nextNo, recentVenues:S.meta.recentVenues, recentCompanions:S.meta.recentCompanions, profile:S.profile, room:S.room, seenRank:S.meta.seenRank, challenges:S.meta.challenges||{} },
-      tickets: S.tickets.map(stripPriv), watch: S.watch, blobs: blobs };
+      tickets: S.tickets.map(stripPriv), watch: S.watch, scenes: S.scenes||[], blobs: blobs };
     var url = URL.createObjectURL(new Blob([JSON.stringify(data)], {type:'application/json'}));
     var a = document.createElement('a'); a.href = url; a.download = 'ticket-booth-backup-'+todayISO()+'.json';
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
@@ -3720,6 +3962,7 @@ function importBackup(file){
       if (data.meta && data.meta.profile && !S.profile.name && !S.profile.photoId) { S.profile = Object.assign(S.profile, data.meta.profile); DB.put('meta', S.profile, 'profile'); }
       S.meta.seenRank = rankOf(S.tickets.length); DB.put('meta', S.meta.seenRank, 'seenRank');
       if (data.meta && data.meta.room && !Object.keys(S.room.items||{}).length) { S.room = Object.assign(S.room, data.meta.room); if (!S.room.items) S.room.items = {}; saveRoom(); }
+      if (Array.isArray(data.scenes)) { var sh = {}; (S.scenes||[]).forEach(function(s){ sh[s.id]=1; }); data.scenes.forEach(function(s){ if (s && s.id && !sh[s.id]) S.scenes.push(s); }); saveScenes(); }
       if (data.meta && data.meta.challenges) { var chs = S.meta.challenges || (S.meta.challenges = {}); Object.keys(data.meta.challenges).forEach(function(k){ if (!chs[k]) chs[k] = data.meta.challenges[k]; }); saveChallenges(); }
       if (data.meta && data.meta.recentCompanions && !S.meta.recentCompanions.length) { S.meta.recentCompanions = data.meta.recentCompanions; DB.put('meta', S.meta.recentCompanions, 'recentCompanions'); }
       reindex(); S.meta.seenStamps = earnedStampIds(); DB.put('meta', S.meta.seenStamps, 'seenStamps'); toast('กู้คืน '+add.length+' ใบ'+(addW.length?' · อยากดู '+addW.length+' เรื่อง':'')+' แล้ว'); render();
@@ -3741,7 +3984,7 @@ function bootReveal(){
   })();
 }
 DB.open().then(function(){
-  return Promise.all([DB.all('tickets'), DB.get('meta','nextNo'), DB.get('meta','recentVenues'), DB.get('meta','recentCompanions'), DB.get('meta','favVenues'), DB.get('meta','seenStamps'), DB.all('watch'), DB.get('meta','profile'), DB.get('meta','seenRank'), DB.get('meta','challenges'), DB.get('meta','room')]);
+  return Promise.all([DB.all('tickets'), DB.get('meta','nextNo'), DB.get('meta','recentVenues'), DB.get('meta','recentCompanions'), DB.get('meta','favVenues'), DB.get('meta','seenStamps'), DB.all('watch'), DB.get('meta','profile'), DB.get('meta','seenRank'), DB.get('meta','challenges'), DB.get('meta','room'), DB.get('meta','scenes')]);
 }).then(function(r){
   S.tickets = (r[0]||[]).filter(function(t){ return t && t.id && t.date; });
   S.meta.nextNo = r[1] || (S.tickets.reduce(function(m,t){ return Math.max(m,t.no||0); },0)+1);
@@ -3753,6 +3996,7 @@ DB.open().then(function(){
   if (r[7]) S.profile = Object.assign(S.profile, r[7]);
   S.meta.challenges = r[9] || {};
   if (r[10]) { S.room = Object.assign(S.room, r[10]); if (!S.room.items) S.room.items = {}; }
+  S.scenes = Array.isArray(r[11]) ? r[11].filter(function(s){ return s && s.id; }) : [];
   S.meta.seenRank = (r[8]===undefined || r[8]===null) ? rankOf(S.tickets.length) : r[8]; if (r[8]===undefined || r[8]===null) DB.put('meta', S.meta.seenRank, 'seenRank');
   if (!S.meta.seenStamps) { S.meta.seenStamps = earnedStampIds(); DB.put('meta', S.meta.seenStamps, 'seenStamps'); }
   renumberTickets().then(function(){ reindex(); render(); bootReveal(); if (!maybeOnboarding()) setTimeout(maybeWhatsNew, 900); });
@@ -4085,7 +4329,8 @@ function viewYear(){
   if (!S.yearView || (years.indexOf(S.yearView)<0 && S.yearMode!=='calendar')) S.yearView = years.indexOf(cy)>=0 ? cy : (years[0]||cy);
   var y = S.yearView;
   var yopts = (years.indexOf(y)<0 ? [y].concat(years) : years).sort().reverse().map(function(v){ return '<option value="'+v+'"'+(v===y?' selected':'')+'>'+v+'</option>'; }).join('');
-  var head = '<div class="top hdr">'+logoHTML(22)+'<span><label class="sr" for="yv">เลือกปี</label><select id="yv" class="ypill" data-act="yearView">'+yopts+'</select></span></div><h1 class="sr">สรุปปี '+y+'</h1>';
+  var head = S._inMe ? '<section class="msec ymh" id="yearSec"><div class="h"><span class="eyebrow">MY YEAR</span><span><label class="sr" for="yv">เลือกปี</label><select id="yv" class="ypill" data-act="yearView">'+yopts+'</select></span></div></section>'
+    : '<div class="top hdr">'+logoHTML(22)+'<span><label class="sr" for="yv">เลือกปี</label><select id="yv" class="ypill" data-act="yearView">'+yopts+'</select></span></div><h1 class="sr">สรุปปี '+y+'</h1>';
   if (S.yearMode === 'calendar') { V.innerHTML = head + '<button class="btn out sm" data-act="yMode" data-v="overview" style="margin-bottom:12px">'+IC.back+' กลับสรุปปี</button>' + calendarHTML(); return; }
   var list = S.tickets.filter(function(t){ return t.date.slice(0,4)===y; }), st = statsFor(list);
   var gs = GENRES.filter(function(g){ return st.genres[g.id]; }).sort(function(a,b){ return st.genres[b.id]-st.genres[a.id]; });
@@ -4106,7 +4351,7 @@ function viewYear(){
     moodYearSpec(list)+
     (ps.length?'<section class="ycard"><span class="yh"><span>CINEMA BUDDY</span><a href="#people/'+y+'">ALL →</a></span>'+ps.map(function(p,i){ return '<a class="brow" href="#collection" data-act="goWho" data-v="'+esc(p)+'"><b>'+(i+1)+'</b><span>'+esc(p)+'</span><em>'+st.people[p]+' FILMS</em></a>'; }).join('')+'</section>':'')+
     '<section class="ycard"><span class="yh"><span>CALENDAR</span><a href="#year" data-act="yMode" data-v="calendar">OPEN →</a></span><div class="heat">'+heat+'</div></section>';
-  countUp();
+  if (!S._inMe) countUp();
 }
 /* ---- profile (spec F10) ---- */
 function viewMe(){
@@ -4525,7 +4770,7 @@ function cardData(){
   var seat = (P.seat||'').trim() || Object.keys(seats).sort(function(a,b){ return seats[b]-seats[a]; })[0] || '—';
   var rank = ri >= 0 ? RANKS[ri].en : 'NEWCOMER', asc = (P.name||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
   return { name: P.name||'', lv: 'LV.'+(ri+1)+' · '+rank, alias: gk && RM_ALIAS[gk] ? RM_ALIAS[gk] : 'NEW IN TOWN',
-    cells: [['FILMS', st.films], ['TICKETS', n], ['SINCE', first ? first.date.slice(0,4) : todayISO().slice(0,4)], ['GENRE', gk && GMAP[gk] ? GMAP[gk].en : '—'], ['SEAT', seat.slice(0,8)], ['ITEMS', rmCount()]],
+    cells: [['FILMS', st.films], ['TICKETS', n], ['SINCE', first ? first.date.slice(0,4) : todayISO().slice(0,4)], ['GENRE', gk && GMAP[gk] ? GMAP[gk].en : '—'], ['SEAT', seat.slice(0,8)], ['SCENES', (S.scenes||[]).length]],
     mrz: 'TUVA<<'+(asc||'MEMBER')+'<<<0001<<'+rank.replace(/[^A-Z]/g,'')+'<<<<' };
 }
 function cardHTML(){
@@ -4581,27 +4826,34 @@ function viewMe(){
   var t10 = ''; for (var i=0;i<10;i++) t10 += t10Slot(i, fi);
   var fav = (P.favGenres||[]).slice(0,3);
   var more = [P.seat?['SIGNATURE SEAT',esc(P.seat)]:null, P.snack?['CINEMA SNACK',esc(P.snack)]:null, P.obsessed?['CURRENTLY OBSESSED',esc(P.obsessed)]:null, P.cinema?['HOME CINEMA',esc(P.cinema)]:null].filter(Boolean);
-  V.innerHTML = '<div class="top hdr">'+logoHTML(22)+'<span style="display:flex;gap:8px"><button class="rmBtn" id="rmBtn" data-x="rmEditTog">แต่งห้อง</button><button class="icon" data-x="shareStory" data-v="room" aria-label="แชร์ห้องและบัตร Cinema ID ลง Story">'+IC.share+'</button><a class="icon" href="#meedit" aria-label="แก้ไขโปรไฟล์">'+IC.edit+'</a></span></div><h1 class="sr">My Room · Cinema ID</h1>'+
-    '<div class="rmStage" id="rmStage"><canvas id="rmcv" width="780" height="780" role="img" aria-label="ห้องใต้หลังคาของฉัน"></canvas></div>'+
-    '<div id="rmEdit" hidden></div><div id="rmView">'+cardHTML()+
-    '<button class="rmShare" data-x="shareStory" data-v="room">'+IC.share+' แชร์ห้อง + บัตร ลงสตอรี่</button>'+rmNextHTML()+
+  V.innerHTML = '<div class="top hdr">'+logoHTML(22)+'<span style="display:flex;gap:8px"><button class="icon" data-x="shareStory" data-v="id" aria-label="แชร์บัตร Cinema ID ลง Story">'+IC.share+'</button><a class="icon" href="#meedit" aria-label="แก้ไขโปรไฟล์">'+IC.edit+'</a></span></div><h1 class="sr">My Room · Cinema ID</h1>'+
+    
+    '<div id="rmView">'+cardHTML()+
+    '<button class="rmShare" data-x="shareStory" data-v="id">'+IC.share+' แชร์บัตร Cinema ID ลงสตอรี่</button>'+
     '<section class="msec"><div class="h"><span class="eyebrow">TOP 10</span><span class="small muted">TAP TO PICK</span></div><div class="t10row">'+t10+'</div></section>'+
     '<section class="msec"><div class="h"><span class="eyebrow">MY MOVIE TYPE</span><a href="#persona">DETAILS →</a></div>'+(p?'<a class="persona pspec" href="#persona" style="--gc:'+GMAP[p.genre].c+';--gc2:'+(GDARK[p.genre]||'#4A5568')+'"><span class="pe">'+esc(p.en)+'</span><b class="pn">'+esc(p.name)+'</b><span class="tr">'+p.traits.map(esc).join(' · ')+'</span></a>':'<p class="small muted">ต้องมีตั๋ว 5 ใบถึงจะได้ฉายา · ตอนนี้ '+n+' ใบ</p>')+'</section>'+
     '<section class="msec"><div class="h"><span class="eyebrow">RANK CARDS · '+(ri+1)+' / 10</span><a href="#ranks">ALL →</a></div>'+
       '<div class="rrow">'+[0,1,2,3].map(function(k){ var ix = Math.max(0, Math.min(6, ri)) + k; return '<a class="rtile'+(ix<=ri?' got':'')+'" href="#ranks" aria-label="ยศ '+RANKS[ix].en+(ix<=ri?' ได้แล้ว':' ยังไม่ได้')+'"><b>'+pad((ix+1)*10)+'</b><span>'+RANKS[ix].en.replace(' ','<br>')+'</span></a>'; }).join('')+'</div>'+
       (nextNeed?'<div class="bar"><i style="width:'+Math.round((n%10)/10*100)+'%"></i></div><span class="small muted">อีก '+(nextNeed-n)+' เรื่องได้การ์ด '+RANKS[ri+1].en+'</span>':'<span class="small muted">ครบทุกยศแล้ว · ตำนานโรงหนัง</span>')+'</section>'+
-    '<section class="msec"><div class="h"><span class="eyebrow">SHARE TO STORIES</span></div><div class="row2"><button class="btn out sm" data-x="shareStory" data-v="room">ห้อง + Cinema ID</button><button class="btn out sm" data-x="shareStory" data-v="shelf">Year wall ปีนี้</button></div>'+
+    '<section class="msec"><div class="h"><span class="eyebrow">SHARE TO STORIES</span></div><div class="row2"><button class="btn out sm" data-x="shareStory" data-v="id">Cinema ID</button><button class="btn out sm" data-x="shareStory" data-v="shelf">Year wall ปีนี้</button></div>'+
       '<div class="row2" style="margin-top:8px"><button class="btn out sm" data-x="shareStory" data-v="rank"'+(ri>=0?'':' disabled')+'>Level up ยศ</button><button class="btn out sm" data-x="shareStory" data-v="persona"'+(p?'':' disabled')+'>ฉายา</button></div></section>'+
     (fav.length||more.length ? '<section class="msec"><div class="h"><span class="eyebrow">ABOUT ME</span></div><div class="mabout">'+(fav.length?'<div><span>FAVOURITE GENRES</span><b>'+fav.map(function(g){ return '<i style="background:'+GMAP[g].c+'"></i>'+GMAP[g].en; }).join(' ')+'</b></div>':'')+more.map(function(x){ return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'; }).join('')+'</div></section>' : '')+
         '<a class="btn out sm" href="#passport">'+ICON('clapper',18)+' สมุดแสตมป์ · '+earnedStampIds().length+' / '+STAMPS.length+'</a></div>';
-  var cv = document.getElementById('rmcv'); if (RM.drawn) { cv.getContext('2d').drawImage(RM.NXT,0,0); RM.shown = cv; } else RM.shown = null;
-  rmMode();
-  rmLoad().then(function(){ rmPaint(!RM.drawn ? false : true); });
+  V.insertAdjacentHTML('beforeend', yearHTML());
+  if (S.yearMode !== 'calendar') countUp();
+  if ((location.hash||'').slice(1).split('/')[0]==='year') { var ys = document.getElementById('yearSec'); if (ys) setTimeout(function(){ ys.scrollIntoView({block:'start'}); }, 30); }
+}
+function yearHTML(){
+  var realV = V, realT = setTabs, tmp = {innerHTML:''}, out = '';
+  V = tmp; setTabs = function(){}; S._inMe = true;
+  try { viewYear(); out = tmp.innerHTML; } catch(x){ out = ''; }
+  V = realV; setTabs = realT; S._inMe = false;
+  return out;
 }
 document.addEventListener('click', function(e){ var b = e.target.closest('[data-x^="rm"]'); if (b) rmAct(b.getAttribute('data-x'), b); });
 
-var APP_VER = '0.14.1';
-var WHATS_NEW = [['IPHONE DUO','กางจอเต็ม: ตู้อยู่จอซ้าย ฟังก์ชันอยู่จอขวา พับครึ่งแบบโน้ตบุ๊ก: ตู้อยู่จอบน ปุ่มทั้งหมดอยู่จอล่าง ผนังเขียวเต็มขอบจอทุกเครื่อง','#E0262F'],['MUSIC + SOUND','เพลง lo-fi เปิดปิดได้ที่ปุ่มโน้ตเพลงหน้าแรก และเสียงปุ่มตู้ คันโยก วงล้อ','#FFB547'],['MOVIE ROULETTE','ตู้สุ่มหนังชื่อใหม่ ย้ายมาอยู่แถบเมนูล่าง ดึงคันโยก 3 วงล้อ: แนว · ประเภท · หนังที่ได้','#C9CCD1'],['NEW TICKET BOOTH','ตู้กดตั๋วโฉมใหม่ ตู้โลหะเงินทั้งหน้าแรก หน้าพิมพ์ตั๋ว ตู้ตั๋ว ชั้นวาง และรูปแชร์','#C9CCD1'],['MY ROOM','หน้า ME มีห้องใต้หลังคา เลือกสีห้อง สีแสง และใส่โปสเตอร์ในกรอบได้','#FFB547'],['ROOM ITEMS','ดูครบ 2 เรื่องได้ของชิ้นแรก จากนั้นทุก 2-3 เรื่องได้ของแต่งห้องเพิ่ม','#E0262F'],['NEW CINEMA ID','บัตรใหม่ มีฉายาตามแนวหนังที่ดูมากที่สุด แชร์ห้อง + บัตรลงสตอรี่ได้','#C3A6F5'],['COMPACT VENDING','ตู้ตั๋วใบเล็กลง เห็นตั๋วได้มากขึ้นในจอเดียว','#FFB547'],['MISSED IT','Watchlist ติ๊กได้ว่าหนังออกโรงแล้ว พลาดดู','#E0262F'],['NEW GENRES','เพิ่มแนวหนัง THRILLER และ FANTASY (สีรุ้ง)','#C3A6F5'],['MOVING SHELF','ชั้นวางเลื่อนเอง ปัดแล้วหันปกหนัง และแชร์คอลเลกชันปีนี้ได้','#C5D46E']];
+var APP_VER = '0.15.0';
+var WHATS_NEW = [['SCENE JOURNAL','แท็บใหม่ SCENES · เก็บซีนที่ชอบเป็นม้วนวิดีโอ ปัดขึ้นลงหมุนดูได้ ใส่รูปได้ 4 รูป เขียนโน้ตได้ 2,000 ตัวอักษร แอปดึงแพนโทนสีจากซีนให้เอง 1 เรื่องเก็บได้หลายซีน และแชร์ลงสตอรี่ได้','#E0262F'],['ME + YEAR','รวมหน้า ME กับสรุปปีไว้ในหน้าเดียว เลื่อนลงมาเจอ MY YEAR ต่อจากบัตร Cinema ID','#FFB547'],['ลาก่อนห้องใต้หลังคา','เอาห้อง My Room ออก เพื่อให้ที่กับ Scene Journal','#8A847C']];
 var IG_URL = 'https://www.instagram.com/tuva.club/';
 function maybeWhatsNew(){
   var seen = null; try { seen = localStorage.getItem('mtb-seen-ver'); } catch(x){}
